@@ -399,6 +399,20 @@
     .safety-section summary { cursor: pointer; color: var(--green-dark); font-weight: 700; }
     .safety-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
     @media (max-width: 640px) { .offerings-grid { grid-template-columns: 1fr; } }
+
+    .hero { background: #fff; }
+    .brand-logo { mix-blend-mode: normal; }
+    .category-icon { display:block; width:72px; height:72px; margin:0 auto .65rem; }
+    .offering h2, .offering .section-caption { text-align:center; }
+    .offering .examples { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem .65rem; }
+    .offering .examples li { padding:.15rem .5rem; border-radius:5px; background:#f4f0e8; font-size:.9rem; }
+    .offering .swap-process { text-align:center; font-size:.9rem; }
+    .safety-section h2 { font-size:1.6rem; margin-bottom:.7rem; }
+    .safety-list { display:grid; gap:.5rem; }
+    .safety-list .product-details { margin:0; padding:.8rem 1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
+    .safety-content { padding:.5rem 0; }
+    .safety-content h3 { font-size:1rem; margin:1rem 0 .3rem; }
+    .safety-content ul { padding-left:1.25rem; }
 </style>
 </head>
 <body>
@@ -413,57 +427,24 @@
   </header>
 
   <main>
-    <p class="availability">A little of this, a little of that. Here are some things you might find at the market. Offerings change with the season and what's happening at the homestead.</p><div class="offerings-grid">
+    <p class="availability">A few things you might find at the market. Offerings vary with the seasons and what's happening at the homestead.</p><div class="offerings-grid">
 
-    <section id="swap" class="offering"><div class="container"><h2>Swap Station</h2>
+    <section id="swap" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#77732d" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M22 14h20v6H22zM24 20v5l-5 7v17q0 4 4 4h18q4 0 4-4V32l-5-7v-5"/><path fill="currentColor" d="M32 30c-3 5-6 8-6 12a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg><h2>Swap Station</h2>
 <p class="section-caption">Everyday essentials. Return your bottle and save.</p>
-<p class="examples">Laundry detergent, dish soap, Castile soap, shaving liquid, concentrated vinegar.</p><p class="swap-process">Choose a bottled product, use it, and return the empty Hop Goblin bottle to exchange for a fresh one at a savings.</p></div></section>
+<ul class="examples"><li>Laundry Detergent</li><li>Dish Soap</li><li>Castile Soap</li><li>Shaving Liquid</li><li>15% Vinegar</li></ul><p class="swap-process">Choose a bottled product, use it, and return the empty Hop Goblin bottle to exchange for a fresh one at a savings.</p></div></section>
 
-    <section id="garden" class="offering"><div class="container"><h2>Plants &amp; Garden</h2>
+    <section id="garden" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#596a36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M32 44V25m0 9Q15 35 16 16q17 0 16 18m0-3Q47 31 48 13q-17 0-16 18"/><path fill="#957044" d="M17 49q4-8 12-7 5-7 10 0 8 0 10 7-16 7-32 0z"/></svg><h2>Plants &amp; Garden</h2>
 <p class="section-caption">Windowsill temptations &amp; black gold from the worm bin.</p>
-<p class="examples">Living plants, kokedama, worm castings, worm-bin liquid, seasonal bulbs, mushroom grow kits, hydro solution and neem oil concentrate.</p></div></section>
+<ul class="examples"><li>Holiday Cacti</li><li>Prickly Pear Cactus</li><li>Aloe</li><li>Spider Plant Kokedama</li><li>Black Gold (Worm Castings)</li><li>Seasonal Bulbs</li><li>Mushroom Grow Kits</li><li>Hydro Solution</li><li>Neem Oil Concentrate</li><li>Garden Snails</li></ul></div></section>
 
-    <section id="harvest" class="offering"><div class="container"><h2>Fresh Harvests</h2>
+    <section id="harvest" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#326f6d" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M23 24h18v5l5 5v17H18V34l5-5zM32 22v25m0-11-7 7m7-3 7 8m-7-18 7 5M32 24Q17 25 17 11q15 0 15 13m0-5Q44 20 46 8q-14 0-14 11"/></svg><h2>Fresh Harvests</h2>
 <p class="section-caption">Homegrown flavors &amp; edible surprises.</p>
-<p class="examples">Microgreens, garlic greens and hydro herbs.</p></div></section>
+<ul class="examples"><li>Microgreens</li><li>Garlic Greens</li><li>Hydro Herbs</li><li>Watercress</li><li>Ground Cherries</li></ul></div></section>
 
-    <section id="goods" class="offering"><div class="container"><h2>Small-Batch Goods</h2>
+    <section id="goods" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#805487" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path fill="#bba0ca" d="M13 32q2-18 19-18t19 18q-19 9-38 0z"/><path fill="#f5eddf" d="M28 35l-2 16q6 4 12 0l-2-16"/><path d="M20 30q12-8 24 0"/></svg><h2>Small-Batch Goods</h2>
 <p class="section-caption">The latest in practical homestead shenanigans.</p>
-<p class="examples">Flower lollipops, seasonal curiosities and small-batch experiments.</p></div></section></div>
-<section class="safety-section"><div class="container"><details><summary>Ingredients &amp; Safety Information</summary><div class="safety-links"><button type="button" onclick="openModal('laundryModal')">Laundry Detergent</button><button type="button" onclick="openModal('dishModal')">Dish Soap</button><button type="button" onclick="openModal('castileModal')">Castile Soap</button></div><details class="product-details"><summary>Shaving Liquid</summary><p>Ingredients: honey, olive oil and FLOWHYET unscented Castile soap. <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Castile soap ingredient disclosure</a>.</p><p>External use only. Avoid eyes. Finished-product SDS not available; the ingredient disclosure is not an SDS for this blend.</p></details><details class="product-details"><summary>Concentrated Vinegar</summary><p>Contains acetic acid and water. Can cause skin burns and serious eye injury. Wear protective gloves and eye protection; keep away from children. Do not mix with bleach. Not for consumption.</p><p><a href="https://corpack.net/wp-content/uploads/2023/10/Acetic-Acid-15-2018-Corpack.pdf" target="_blank" rel="noopener noreferrer">15% acetic acid reference SDS</a> (different supplier; not the SDS for this finished product).</p></details><details class="product-details"><summary>Hydro Solution</summary><p>Keep away from children. Avoid contact with eyes and skin; do not ingest.</p><p><a href="https://www.htgsupply.com/wp-content/uploads/2024/10/FoxFarm-Grow-Big-Hydroponic-SDS.pdf" target="_blank" rel="noopener noreferrer">FoxFarm Grow Big Hydroponic source-product SDS</a> (reference only; exact finished formulation not verified).</p></details><details class="product-details"><summary>Neem Oil Concentrate</summary><p>Contains Plantovika neem oil. <a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Source manufacturer information</a>.</p><p>Avoid eye contact and ingestion. Keep away from children. Supplier and finished-product SDS not verified.</p></details></details></div></section>
-
-    <section>
-      <div class="container">
-        <h2>About the Homestead</h2>
-
-        <p>
-          The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.
-        </p>
-
-        
-
-        <div class="social-links">
-          <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
-          <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
-          <a href="mailto:hopgoblinhomestead@gmail.com">Email</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>Hop Goblin Homestead · Hagerstown, Maryland</p>
-    </div>
-  </footer>
-
-  <!-- Laundry Modal -->
-  <div class="modal" id="laundryModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('laundryModal')">×</button>
-
-      <h2>Product Information</h2>
+<ul class="examples"><li>Flower Lollipops</li><li>Dried Hop Samples</li><li>Olive Bread</li><li>Apple Butter</li><li>Smoked Salts</li></ul></div></section></div>
+<section class="safety-section"><div class="container"><h2>Ingredients &amp; Safety Information</h2><div class="safety-list"><details class="product-details"><summary>Laundry Detergent</summary><div class="safety-content">
 
       <p>Sensitive-skin friendly liquid laundry detergent designed for everyday washing.</p>
 
@@ -491,15 +472,7 @@
       </p>
 
       
-    </div>
-  </div>
-
-  <!-- Dish Modal -->
-  <div class="modal" id="dishModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('dishModal')">×</button>
-
-      <h2>Product Information</h2>
+    </div></details><details class="product-details"><summary>Dish Soap</summary><div class="safety-content">
 
       <p>
         Free & clear liquid dish soap formulated for everyday dishwashing without added dyes or fragrances.
@@ -527,15 +500,7 @@
       </p>
 
       
-    </div>
-  </div>
-
-  <!-- Castile Modal -->
-  <div class="modal" id="castileModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('castileModal')">×</button>
-
-      <h2>Product Information</h2>
+    </div></details><details class="product-details"><summary>Castile Soap</summary><div class="safety-content">
 
       <p>
         Unscented concentrated castile soap suitable for general household and personal care applications.
@@ -566,26 +531,35 @@
         <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank">Full Ingredient Disclosure</a>
       </p>
       <p>Manufacturer SDS not publicly verified.</p>      
+    </div></details><details class="product-details"><summary>Shaving Liquid</summary><div class="safety-content"><p>Ingredients: honey, olive oil and FLOWHYET unscented Castile soap. <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Castile soap ingredient disclosure</a>.</p><p>External use only. Avoid eyes. Finished-product SDS not available; the ingredient disclosure is not an SDS for this blend.</p></div></details><details class="product-details"><summary>15% Vinegar</summary><div class="safety-content"><p>Contains acetic acid and water. Can cause skin burns and serious eye injury. Wear protective gloves and eye protection; keep away from children. Do not mix with bleach. Not for consumption.</p><p><a href="https://corpack.net/wp-content/uploads/2023/10/Acetic-Acid-15-2018-Corpack.pdf" target="_blank" rel="noopener noreferrer">15% acetic acid reference SDS</a> (different supplier; not the SDS for this finished product).</p></div></details><details class="product-details"><summary>Hydro Solution</summary><div class="safety-content"><p>Keep away from children. Avoid contact with eyes and skin; do not ingest.</p><p><a href="https://www.htgsupply.com/wp-content/uploads/2024/10/FoxFarm-Grow-Big-Hydroponic-SDS.pdf" target="_blank" rel="noopener noreferrer">FoxFarm Grow Big Hydroponic source-product SDS</a> (reference only; exact finished formulation not verified).</p></div></details><details class="product-details"><summary>Neem Oil Concentrate</summary><div class="safety-content"><p>Contains Plantovika neem oil. <a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Source manufacturer information</a>.</p><p>Avoid eye contact and ingestion. Keep away from children. Supplier and finished-product SDS not verified.</p></div></details></div></div></section>
+
+    <section>
+      <div class="container">
+        <h2>About the Homestead</h2>
+
+        <p>
+          The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.
+        </p>
+
+        
+
+        <div class="social-links">
+          <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
+          <a href="mailto:hopgoblinhomestead@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Hop Goblin Homestead · Hagerstown, Maryland</p>
     </div>
-  </div>
+  </footer>
 
-  <script>
-    function openModal(id) {
-      document.getElementById(id).style.display = 'flex';
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
-    window.onclick = function(event) {
-      document.querySelectorAll('.modal').forEach(modal => {
-        if (event.target === modal) {
-          modal.style.display = 'none';
-        }
-      });
-    }
-  </script>
+  
 
 </body>
 </html>
