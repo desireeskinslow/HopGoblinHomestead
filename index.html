@@ -466,25 +466,20 @@
     .safety-dialog .safety-content a { text-underline-offset:3px; }
 
     /* Compact brand lockup with the same clean sans-serif as the body. */
-    .hero { padding:1rem 0 1.1rem; }
+    .hero { padding:1.6rem 0 1.8rem; }
     .brand-heading { line-height:0; }
     .brand-logo { width:min(280px,70vw); max-height:none; height:auto; margin:0 auto; }
-    .tagline { font-family:'Manrope',Arial,Helvetica,sans-serif; font-size:clamp(1.05rem,2.5vw,1.45rem); font-style:normal; font-weight:600; letter-spacing:.025em; line-height:1.3; margin:clamp(-1.6rem,-3vw,-.85rem) auto .8rem; position:relative; }
+    .tagline { font-family:'Manrope',Arial,Helvetica,sans-serif; font-size:clamp(1.05rem,2.5vw,1.45rem); font-style:normal; font-weight:600; letter-spacing:.025em; line-height:1.3; margin:.5rem auto 1.3rem; position:relative; }
     .market-info { margin-top:0; }
 
     /* Compact introduction and understated social links. */
     .tagline { font-family:'Bree Serif',Georgia,serif; font-weight:400; font-style:normal; letter-spacing:.035em; font-size:clamp(1.15rem,2.8vw,1.55rem); }
     main > .homestead-intro { padding:1.3rem 0 .25rem; background:transparent; border-top:0; text-align:center; }
     .homestead-intro p { max-width:660px; margin:0 auto; color:var(--text); }
-    .homestead-intro .social-links { justify-content:center; align-items:center; gap:.4rem 1.25rem; margin:.7rem 0 0; }
-    .homestead-intro .social-links a { min-width:0; padding:.2rem .1rem; font-size:.9rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--green-dark); border:0; background:transparent; border-radius:0; text-decoration:underline; text-underline-offset:3px; }
-    .homestead-intro .social-links a:hover { color:var(--text); background:transparent; transform:none; }
 
     .homestead-intro .follow-note { margin:.8rem auto 0; font-weight:700; color:var(--green-dark); }
-    .homestead-intro .social-links { gap:.5rem .65rem; margin:.65rem 0 0; }
-    .homestead-intro .social-links a { min-width:100px; padding:.4rem .9rem; background:var(--green-dark); color:#fff; border-radius:8px; text-decoration:none; }
-    .homestead-intro .social-links a:hover { background:var(--text); color:#fff; }
     .homestead-intro .social-links a:focus-visible { outline:2px solid var(--green-dark); outline-offset:3px; }
+    .homestead-intro .social-links { justify-content:center; align-items:center; gap:1rem; margin:1rem 0 0; }
 </style>
 </head>
 <body>
@@ -506,7 +501,7 @@
         <div class="social-links">
           <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
-          <a href="mailto:hopgoblinhomestead@gmail.com" id="email-contact" aria-haspopup="dialog">Email</a>
+          <a href="mailto:hopgoblinhomestead@gmail.com">Email</a>
         </div>
       </div>
     </section>
@@ -631,21 +626,6 @@
         <h3>Documentation</h3><p><a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Manufacturer product information</a><br>Supplier SDS not publicly located; supplier contact: support@plantovika.com. Finished-product SDS not available.</p>
       </div>
     </dialog>
-
-
-
-    <dialog class="safety-dialog" id="contact-dialog" aria-labelledby="contact-title">
-      <div class="safety-dialog-header">
-        <h2 id="contact-title">Email the Homestead</h2>
-        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close contact information">Close</button></form>
-      </div>
-      <div class="safety-content">
-        <p>hopgoblinhomestead@gmail.com</p>
-        <p><a href="mailto:hopgoblinhomestead@gmail.com">Open your email app</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hopgoblinhomestead%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a></p>
-        <button type="button" id="copy-contact">Copy email address</button>
-        <p id="copy-contact-status" role="status"></p>
-      </div>
-    </dialog>
   </main>
 
   <footer>
@@ -657,22 +637,6 @@
   
 
   <script>
-    const contactDialog = document.getElementById('contact-dialog');
-    document.getElementById('email-contact').addEventListener('click', event => {
-      if (typeof contactDialog.showModal === 'function') {
-        event.preventDefault();
-        if (!contactDialog.open) contactDialog.showModal();
-      }
-    });
-    document.getElementById('copy-contact').addEventListener('click', async () => {
-      const status = document.getElementById('copy-contact-status');
-      try {
-        await navigator.clipboard.writeText('hopgoblinhomestead@gmail.com');
-        status.textContent = 'Email address copied.';
-      } catch {
-        status.textContent = 'Please select and copy the email address above.';
-      }
-    });
     function showSafetyInfo(id) {
       const dialog = document.getElementById(id);
       if (!(dialog instanceof HTMLDialogElement)) return false;
