@@ -351,46 +351,30 @@
         line-height: 1.5;
       }
     }
-    .card-header { background:white; color:#253519; }
-    .card-face { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:4%; max-width:850px; padding:1.4rem 0; }
-    .card-face h1 { margin:0; }
-    .card-face img { display:block; width:100%; max-height:290px; object-fit:contain; }
-    .card-categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); text-align:center; }
-    .card-categories a { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:.75rem; color:inherit; text-decoration:none; font:600 1rem/1.22 Georgia,serif; }
-    .card-categories a:nth-child(odd) {border-right:1px dashed #96a07a;}
-    .card-categories a:nth-child(-n+2) {border-bottom:1px dashed #96a07a;}
-    .card-categories strong {font:700 .92rem/1.3 Manrope,Arial,sans-serif; text-transform:uppercase; margin:.35rem 0;}
-    .card-categories a:hover strong,.card-categories a:focus-visible strong {text-decoration:underline;}
-    .card-icon {display:grid; place-items:center; width:2.6rem; height:2.6rem; border:2px solid #566838; border-radius:50%; background:#fbf7e8; font-size:1.45rem;}
-    .card-band {background:#303912; color:white; text-align:center; padding:.65rem; font:bold 1.15rem Georgia,serif;}
-    .market-wrap {text-align:center; padding:0 4%;}
-    @media(max-width:600px) {.card-face {grid-template-columns:1fr; gap:.5rem;} .card-face h1 {grid-row:1;} .card-face img {height:120px;} .card-categories a {padding:.65rem;}}
   </style>
 </head>
 <body>
 
-  <header class="card-header">
-    <div class="card-face container">
-      <nav class="card-categories" aria-label="Explore the homestead">
-        <a href="#swap"><span class="card-icon" aria-hidden="true">♻</span><strong>Swap Station</strong><span>Everyday essentials. Trade the bottle, trim the tab.</span></a>
-        <a href="#plants"><span class="card-icon" aria-hidden="true">🌱</span><strong>Plants &amp; Garden</strong><span>Potted treasures &amp; black gold from the worm bin.</span></a>
-        <a href="#harvests"><span class="card-icon" aria-hidden="true">🌿</span><strong>Fresh Harvests</strong><span>Homegrown flavors &amp; edible surprises.</span></a>
-        <a href="#goods"><span class="card-icon" aria-hidden="true">🍄</span><strong>Small-Batch Goods</strong><span>Practical homestead shenanigans.</span></a>
-      </nav>
-      <h1><img src="logo.png" alt="Hop Goblin Homestead"></h1>
-    </div>
-    <p class="card-band">Living Oddities &amp; Curious Goods</p>
-  </header>
-  <div class="market-wrap"><div class="market-info">
+  <header class="hero">
+    <div class="container">
+      <h1>Hop Goblin Homestead</h1>
+      
+      <p class="tagline">Living Oddities &amp; Curious Goods</p>
+<div class="market-info">
   <div id="nextPopup">Pop-up: Hub City Brewery · Saturday, 12/12 · 11–3</div>
   <span>The Hagerstown Historic Farmers Market is closed for the season. Watch <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank" rel="noopener noreferrer">Facebook</a> for occasional pop-ups, or <a href="mailto:hopgoblinhomestead@gmail.com">reach out</a> for current availability.</span>
 </div>
-  </div>
+    </div>
+  </header>
 
   <main>
     <section>
       <div class="container">
-        <h2 id="swap">Swap Station</h2>
+        <h2>Swap Station</h2>
+
+        <p class="muted">
+          Everyday essentials. Return your bottle and save.
+        </p>
         
         <p>Bring back your empty Hop Goblin bottle. Swap it for a fresh, prefilled one and save.</p>
       </div>
@@ -464,13 +448,16 @@
           </p>
 
           <div style="margin-top:1.5rem; display:grid; gap:0.9rem;">
-            <h3 id="plants">Plants &amp; Garden</h3>
+            <h3>Plants &amp; Garden</h3>
+            <p class="muted">Windowsill temptations &amp; black gold from the worm bin.</p>
             <div><strong>🌱 Black Gold</strong> - Worm castings and bottled worm-bin liquid.</div>
             <div><strong>🪴 Living Oddities</strong> - Spider plant kokedama, holiday cacti, other cacti and aloe.</div>
-            <h3 id="harvests">Fresh Harvests</h3>
+            <h3>Fresh Harvests</h3>
+            <p class="muted">Homegrown flavors &amp; edible surprises.</p>
             <div><strong>🌿 Microgreens</strong> - Small-batch harvests.</div>
             <div><strong>🧄 Garlic Greens</strong> - Living garlic greens with the bulb included.</div>
-            <h3 id="goods">Small-Batch Goods</h3>
+            <h3>Small-Batch Goods</h3>
+            <p class="muted">The latest in practical homestead shenanigans.</p>
             <div><strong>Shaving Liquid</strong> - With honey. <a href="#shavingModal" onclick="openModal('shavingModal'); return false;">Ingredients &amp; Safety Info</a></div>
             <div><strong>Neem Oil Concentrate</strong> - Add water; makes 16 fl oz. <a href="#neemModal" onclick="openModal('neemModal'); return false;">Ingredients &amp; Safety Info</a></div>
             <h3>Seasonal Projects</h3>
