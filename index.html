@@ -413,6 +413,31 @@
     .safety-content { padding:.5rem 0; }
     .safety-content h3 { font-size:1rem; margin:1rem 0 .3rem; }
     .safety-content ul { padding-left:1.25rem; }
+
+    /* White canvas and consistent category typography; icons cropped from the business card artwork. */
+    :root { --bg:#fff; --card:#fff; }
+    body, .hero, section:nth-of-type(even) { background:#fff; }
+    .brand-logo { mix-blend-mode:normal; }
+    .hero { padding:1.75rem 0 1.25rem; }
+    .offerings-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+    .offerings-grid .offering { padding:1.5rem; background:#fff; }
+    .offering .container { display:flex; flex-direction:column; align-items:center; }
+    .offering h2, .safety-section h2, main > section:not(.safety-section) h2 { font-size:1.75rem; line-height:1.2; margin-bottom:.65rem; }
+    .offering .section-caption { font-size:1rem; line-height:1.5; min-height:3em; margin:0 0 .75rem; }
+    .category-icon { display:block; width:80px; height:72px; flex:none; margin:0 auto .65rem; background-image:url("data:image/jpeg;base64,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"); background-repeat:no-repeat; background-size:320px 72px; }
+    .icon-0 { background-position:0 0; }
+    .icon-1 { background-position:-80px 0; }
+    .icon-2 { background-position:-160px 0; }
+    .icon-3 { background-position:-240px 0; }
+    .offering .examples { gap:.35rem .5rem; margin:0; }
+    .offering .examples li { font-size:.95rem; background:#f4f0e8; }
+    .offering .swap-process { font-size:.95rem; }
+    .safety-list .product-details { font-size:.95rem; padding:.85rem 1rem; }
+    .safety-list summary { font-size:1rem; line-height:1.5; }
+    .safety-content p,.safety-content li { font-size:.95rem; line-height:1.6; }
+    .safety-content h3 { font-size:1rem; line-height:1.4; }
+    @media(max-width:640px) { .offerings-grid { grid-template-columns:1fr; } .offering .section-caption { min-height:0; } }
+
 </style>
 </head>
 <body>
@@ -427,24 +452,46 @@
   </header>
 
   <main>
-    <p class="availability">A few things you might find at the market. Offerings vary with the seasons and what's happening at the homestead.</p><div class="offerings-grid">
-
-    <section id="swap" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#77732d" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M22 14h20v6H22zM24 20v5l-5 7v17q0 4 4 4h18q4 0 4-4V32l-5-7v-5"/><path fill="currentColor" d="M32 30c-3 5-6 8-6 12a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg><h2>Swap Station</h2>
-<p class="section-caption">Everyday essentials. Return your bottle and save.</p>
-<ul class="examples"><li>Laundry Detergent</li><li>Dish Soap</li><li>Castile Soap</li><li>Shaving Liquid</li><li>15% Vinegar</li></ul><p class="swap-process">Choose a bottled product, use it, and return the empty Hop Goblin bottle to exchange for a fresh one at a savings.</p></div></section>
-
-    <section id="garden" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#596a36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M32 44V25m0 9Q15 35 16 16q17 0 16 18m0-3Q47 31 48 13q-17 0-16 18"/><path fill="#957044" d="M17 49q4-8 12-7 5-7 10 0 8 0 10 7-16 7-32 0z"/></svg><h2>Plants &amp; Garden</h2>
-<p class="section-caption">Windowsill temptations &amp; black gold from the worm bin.</p>
-<ul class="examples"><li>Holiday Cacti</li><li>Prickly Pear Cactus</li><li>Aloe</li><li>Spider Plant Kokedama</li><li>Black Gold (Worm Castings)</li><li>Seasonal Bulbs</li><li>Mushroom Grow Kits</li><li>Hydro Solution</li><li>Neem Oil Concentrate</li><li>Garden Snails</li></ul></div></section>
-
-    <section id="harvest" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#326f6d" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path d="M23 24h18v5l5 5v17H18V34l5-5zM32 22v25m0-11-7 7m7-3 7 8m-7-18 7 5M32 24Q17 25 17 11q15 0 15 13m0-5Q44 20 46 8q-14 0-14 11"/></svg><h2>Fresh Harvests</h2>
-<p class="section-caption">Homegrown flavors &amp; edible surprises.</p>
-<ul class="examples"><li>Microgreens</li><li>Garlic Greens</li><li>Hydro Herbs</li><li>Watercress</li><li>Ground Cherries</li></ul></div></section>
-
-    <section id="goods" class="offering"><div class="container"><svg class="category-icon" viewBox="0 0 64 64" aria-hidden="true" style="color:#805487" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" fill="#f9f6ea"/><path fill="#bba0ca" d="M13 32q2-18 19-18t19 18q-19 9-38 0z"/><path fill="#f5eddf" d="M28 35l-2 16q6 4 12 0l-2-16"/><path d="M20 30q12-8 24 0"/></svg><h2>Small-Batch Goods</h2>
-<p class="section-caption">The latest in practical homestead shenanigans.</p>
-<ul class="examples"><li>Flower Lollipops</li><li>Dried Hop Samples</li><li>Olive Bread</li><li>Apple Butter</li><li>Smoked Salts</li></ul></div></section></div>
-<section class="safety-section"><div class="container"><h2>Ingredients &amp; Safety Information</h2><div class="safety-list"><details class="product-details"><summary>Laundry Detergent</summary><div class="safety-content">
+    <p class="availability">Offerings vary with the seasons and what's happening at the homestead.</p>
+    <div class="offerings-grid">
+      <section id="swap" class="offering">
+        <div class="container">
+          <span class="category-icon icon-0" aria-hidden="true"></span>
+          <h2>Swap Station</h2>
+          <p class="section-caption">Everyday essentials. Return your bottle and save.</p>
+          <ul class="examples"><li>Laundry Detergent</li><li>Dish Soap</li><li>Castile Soap</li><li>Shaving Liquid</li><li>15% Vinegar</li></ul>
+          <p class="swap-process">Return your empty bottle and swap it for a fresh one at a discount.</p>
+        </div>
+      </section>
+      <section id="garden" class="offering">
+        <div class="container">
+          <span class="category-icon icon-1" aria-hidden="true"></span>
+          <h2>Plants &amp; Garden</h2>
+          <p class="section-caption">Windowsill temptations &amp; black gold from the worm bin.</p>
+          <ul class="examples"><li>Holiday Cacti</li><li>Aloe</li><li>Spider Plant Kokedama</li><li>Worm Castings</li><li>Worm Bin Liquid</li><li>Seasonal Bulbs</li><li>Mushroom Grow Kits</li><li>Hydro Solution</li><li>Neem Oil Concentrate</li></ul>
+          
+        </div>
+      </section>
+      <section id="harvest" class="offering">
+        <div class="container">
+          <span class="category-icon icon-2" aria-hidden="true"></span>
+          <h2>Fresh Harvests</h2>
+          <p class="section-caption">Homegrown flavors &amp; edible surprises.</p>
+          <ul class="examples"><li>Microgreens</li><li>Garlic Greens</li><li>Hydro Herbs</li></ul>
+          
+        </div>
+      </section>
+      <section id="goods" class="offering">
+        <div class="container">
+          <span class="category-icon icon-3" aria-hidden="true"></span>
+          <h2>Small-Batch Goods</h2>
+          <p class="section-caption">The latest in practical homestead shenanigans.</p>
+          <ul class="examples"><li>Olive Bread</li><li>Smoked Salts</li><li>Hop &amp; Tea Samples</li></ul>
+          
+        </div>
+      </section>
+    </div>
+    <section class="safety-section"><div class="container"><h2>Ingredients &amp; Safety Information</h2><div class="safety-list"><details class="product-details"><summary>Laundry Detergent</summary><div class="safety-content">
 
       <p>Sensitive-skin friendly liquid laundry detergent designed for everyday washing.</p>
 
