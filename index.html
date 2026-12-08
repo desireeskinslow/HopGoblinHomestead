@@ -438,6 +438,33 @@
     .safety-content h3 { font-size:1rem; line-height:1.4; }
     @media(max-width:640px) { .offerings-grid { grid-template-columns:1fr; } .offering .section-caption { min-height:0; } }
 
+
+    /* Warm homestead palette; retain a clean white field behind the original logo. */
+    :root { --bg:#e9e0ce; --card:#f7efdd; --border:#c7bdab; --text:#30372d; --muted:#505a49; --green-dark:#3d543b; --shadow:rgba(55,49,32,.09); }
+    body { background:linear-gradient(145deg,#e7dfcb 0%,#dce3d2 100%); }
+    .hero { background:#fff; border-top:6px solid #6f805e; border-bottom:1px solid #c7bdab; }
+    .brand-logo { mix-blend-mode:normal; }
+    .offerings-grid .offering { background:var(--card); border-color:var(--border); }
+    .offerings-grid #swap { background:#eee2cb; }
+    .offerings-grid #garden { background:#dce6cf; }
+    .offerings-grid #harvest { background:#f1e8ce; }
+    .offerings-grid #goods { background:#e8d9cb; }
+    .category-icon { mix-blend-mode:multiply; }
+    .offering .examples li { background:rgba(255,255,255,.38); }
+    .offering .section-caption { color:#3d543b; }
+    main > section:not(.offering) { background:rgba(247,239,221,.48); border-top:1px solid var(--border); }
+    .product-safety-link { color:inherit; text-decoration:underline; text-decoration-color:#778268; text-underline-offset:3px; text-decoration-thickness:1px; }
+    .product-safety-link:hover { color:var(--green-dark); text-decoration-thickness:2px; }
+    .product-safety-link:focus-visible, .dialog-close:focus-visible { outline:2px solid var(--green-dark); outline-offset:3px; }
+    .safety-dialog { position:fixed; inset:0; margin:auto; width:min(620px,calc(100% - 2rem)); max-height:85vh; max-height:85dvh; overflow:auto; color:var(--text); background:#f9f4e9; border:1px solid var(--border); border-radius:18px; padding:1.5rem; box-shadow:0 18px 55px rgba(0,0,0,.22); }
+    .safety-dialog::backdrop { background:rgba(30,39,29,.58); }
+    .safety-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+    .safety-dialog h2 { font-size:1.6rem; margin:0; }
+    .dialog-kicker { font-size:.85rem; color:var(--muted); margin:.4rem 0 .75rem; }
+    .dialog-close { padding:.45rem .8rem; font-size:.85rem; }
+    .safety-dialog .safety-content p { margin:.5rem 0; overflow-wrap:anywhere; }
+    .safety-dialog .safety-content a { text-underline-offset:3px; }
+
 </style>
 </head>
 <body>
@@ -459,7 +486,7 @@
           <span class="category-icon icon-0" aria-hidden="true"></span>
           <h2>Swap Station</h2>
           <p class="section-caption">Everyday essentials. Return your bottle and save.</p>
-          <ul class="examples"><li>Laundry Detergent</li><li>Dish Soap</li><li>Castile Soap</li><li>Shaving Liquid</li><li>15% Vinegar</li></ul>
+          <ul class="examples"><li><a class="product-safety-link" href="#safety-laundry-detergent" aria-haspopup="dialog" title="Ingredients and safety information for Laundry Detergent">Laundry Detergent</a></li><li><a class="product-safety-link" href="#safety-dish-soap" aria-haspopup="dialog" title="Ingredients and safety information for Dish Soap">Dish Soap</a></li><li><a class="product-safety-link" href="#safety-castile-soap" aria-haspopup="dialog" title="Ingredients and safety information for Castile Soap">Castile Soap</a></li><li><a class="product-safety-link" href="#safety-shaving-liquid" aria-haspopup="dialog" title="Ingredients and safety information for Shaving Liquid">Shaving Liquid</a></li><li><a class="product-safety-link" href="#safety-15-vinegar" aria-haspopup="dialog" title="Ingredients and safety information for 15% Vinegar">15% Vinegar</a></li></ul>
           <p class="swap-process">Return your empty bottle and swap it for a fresh one at a discount.</p>
         </div>
       </section>
@@ -468,7 +495,7 @@
           <span class="category-icon icon-1" aria-hidden="true"></span>
           <h2>Plants &amp; Garden</h2>
           <p class="section-caption">Windowsill temptations &amp; black gold from the worm bin.</p>
-          <ul class="examples"><li>Holiday Cacti</li><li>Aloe</li><li>Spider Plant Kokedama</li><li>Worm Castings</li><li>Seasonal Bulbs</li><li>Mushroom Grow Kits</li><li>Hydro Solution</li><li>Neem Oil Concentrate</li></ul>
+          <ul class="examples"><li>Holiday Cacti</li><li>Aloe</li><li>Spider Plant Kokedama</li><li>Worm Castings</li><li>Seasonal Bulbs</li><li>Mushroom Grow Kits</li><li><a class="product-safety-link" href="#safety-hydro-solution" aria-haspopup="dialog" title="Ingredients and safety information for Hydro Solution">Hydro Solution</a></li><li><a class="product-safety-link" href="#safety-neem-oil-concentrate" aria-haspopup="dialog" title="Ingredients and safety information for Neem Oil Concentrate">Neem Oil Concentrate</a></li></ul>
           
         </div>
       </section>
@@ -491,7 +518,13 @@
         </div>
       </section>
     </div>
-    <section class="safety-section"><div class="container"><h2>Ingredients &amp; Safety Information</h2><div class="safety-list"><details class="product-details"><summary>Laundry Detergent</summary><div class="safety-content">
+    <dialog class="safety-dialog" id="safety-laundry-detergent" aria-labelledby="safety-laundry-detergent-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-laundry-detergent-title">Laundry Detergent</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content">
 
       <p>Sensitive-skin friendly liquid laundry detergent designed for everyday washing.</p>
 
@@ -511,15 +544,23 @@
       </p>
 
       <p>
-        <a href="https://churchdwight.com/ingredient-disclosure/laundry-fabric-care/42015525-ah-laundry-detergent-perfume-and-dye-free.aspx" target="_blank">Full Ingredient Disclosure</a>
+        <a href="https://churchdwight.com/ingredient-disclosure/laundry-fabric-care/42015525-ah-laundry-detergent-perfume-and-dye-free.aspx" target="_blank" rel="noopener noreferrer">Full Ingredient Disclosure</a>
       </p>
 
       <p>
-        <a href="https://pdf.lowes.com/productdocuments/c013f86b-f41f-445a-b902-2e4387ff75a0/75100743.pdf" target="_blank">Safety Data Sheet (SDS)</a>
+        <a href="https://pdf.lowes.com/productdocuments/c013f86b-f41f-445a-b902-2e4387ff75a0/75100743.pdf" target="_blank" rel="noopener noreferrer">Safety Data Sheet (SDS)</a>
       </p>
 
       
-    </div></details><details class="product-details"><summary>Dish Soap</summary><div class="safety-content">
+    </div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-dish-soap" aria-labelledby="safety-dish-soap-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-dish-soap-title">Dish Soap</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content">
 
       <p>
         Free & clear liquid dish soap formulated for everyday dishwashing without added dyes or fragrances.
@@ -539,15 +580,23 @@
       </p>
 
       <p>
-        <a href="https://www.seventhgeneration.com/dish-liquid-free-clear" target="_blank">Full Ingredient Disclosure</a>
+        <a href="https://www.seventhgeneration.com/dish-liquid-free-clear" target="_blank" rel="noopener noreferrer">Full Ingredient Disclosure</a>
       </p>
 
       <p>
-        <a href="https://www.webstaurantstore.com/documents/sds/seventh_generation_dish_liquid_free_clear_sds.pdf" target="_blank">Safety Data Sheet (SDS)</a>
+        <a href="https://www.webstaurantstore.com/documents/sds/seventh_generation_dish_liquid_free_clear_sds.pdf" target="_blank" rel="noopener noreferrer">Safety Data Sheet (SDS)</a>
       </p>
 
       
-    </div></details><details class="product-details"><summary>Castile Soap</summary><div class="safety-content">
+    </div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-castile-soap" aria-labelledby="safety-castile-soap-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-castile-soap-title">Castile Soap</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content">
 
       <p>
         Unscented concentrated castile soap suitable for general household and personal care applications.
@@ -575,10 +624,43 @@
       </p>
 
       <p>
-        <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank">Full Ingredient Disclosure</a>
+        <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Full Ingredient Disclosure</a>
       </p>
       <p>Manufacturer SDS not publicly verified.</p>      
-    </div></details><details class="product-details"><summary>Shaving Liquid</summary><div class="safety-content"><p>Ingredients: honey, olive oil and FLOWHYET unscented Castile soap. <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Castile soap ingredient disclosure</a>.</p><p>External use only. Avoid eyes. Finished-product SDS not available; the ingredient disclosure is not an SDS for this blend.</p></div></details><details class="product-details"><summary>15% Vinegar</summary><div class="safety-content"><p>Contains acetic acid and water. Can cause skin burns and serious eye injury. Wear protective gloves and eye protection; keep away from children. Do not mix with bleach. Not for consumption.</p><p><a href="https://corpack.net/wp-content/uploads/2023/10/Acetic-Acid-15-2018-Corpack.pdf" target="_blank" rel="noopener noreferrer">15% acetic acid reference SDS</a> (different supplier; not the SDS for this finished product).</p></div></details><details class="product-details"><summary>Hydro Solution</summary><div class="safety-content"><p>Keep away from children. Avoid contact with eyes and skin; do not ingest.</p><p><a href="https://www.htgsupply.com/wp-content/uploads/2024/10/FoxFarm-Grow-Big-Hydroponic-SDS.pdf" target="_blank" rel="noopener noreferrer">FoxFarm Grow Big Hydroponic source-product SDS</a> (reference only; exact finished formulation not verified).</p></div></details><details class="product-details"><summary>Neem Oil Concentrate</summary><div class="safety-content"><p>Contains Plantovika neem oil. <a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Source manufacturer information</a>.</p><p>Avoid eye contact and ingestion. Keep away from children. Supplier and finished-product SDS not verified.</p></div></details></div></div></section>
+    </div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-shaving-liquid" aria-labelledby="safety-shaving-liquid-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-shaving-liquid-title">Shaving Liquid</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content"><p>Ingredients: honey, olive oil and FLOWHYET unscented Castile soap. <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Castile soap ingredient disclosure</a>.</p><p>External use only. Avoid eyes. Finished-product SDS not available; the ingredient disclosure is not an SDS for this blend.</p></div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-15-vinegar" aria-labelledby="safety-15-vinegar-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-15-vinegar-title">15% Vinegar</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content"><p>Contains acetic acid and water. Can cause skin burns and serious eye injury. Wear protective gloves and eye protection; keep away from children. Do not mix with bleach. Not for consumption.</p><p><a href="https://corpack.net/wp-content/uploads/2023/10/Acetic-Acid-15-2018-Corpack.pdf" target="_blank" rel="noopener noreferrer">15% acetic acid reference SDS</a> (different supplier; not the SDS for this finished product).</p></div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-hydro-solution" aria-labelledby="safety-hydro-solution-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-hydro-solution-title">Hydro Solution</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content"><p>Keep away from children. Avoid contact with eyes and skin; do not ingest.</p><p><a href="https://www.htgsupply.com/wp-content/uploads/2024/10/FoxFarm-Grow-Big-Hydroponic-SDS.pdf" target="_blank" rel="noopener noreferrer">FoxFarm Grow Big Hydroponic source-product SDS</a> (reference only; exact finished formulation not verified).</p></div>
+    </dialog>
+    <dialog class="safety-dialog" id="safety-neem-oil-concentrate" aria-labelledby="safety-neem-oil-concentrate-title">
+      <div class="safety-dialog-header">
+        <h2 id="safety-neem-oil-concentrate-title">Neem Oil Concentrate</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close safety information" autofocus>Close</button></form>
+      </div>
+      <p class="dialog-kicker">Ingredients &amp; Safety Information</p>
+      <div class="safety-content"><p>Contains Plantovika neem oil. <a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Source manufacturer information</a>.</p><p>Avoid eye contact and ingestion. Keep away from children. Supplier and finished-product SDS not verified.</p></div>
+    </dialog>
 
     <section>
       <div class="container">
@@ -608,5 +690,19 @@
 
   
 
+  <script>
+    function showSafetyInfo(id) {
+      const dialog = document.getElementById(id);
+      if (!(dialog instanceof HTMLDialogElement)) return false;
+      if (!dialog.open) dialog.showModal();
+      return true;
+    }
+    document.querySelectorAll('.product-safety-link').forEach(link => {
+      link.addEventListener('click', event => {
+        if (showSafetyInfo(link.hash.slice(1))) event.preventDefault();
+      });
+    });
+    if (location.hash.startsWith('#safety-')) showSafetyInfo(location.hash.slice(1));
+  </script>
 </body>
 </html>
