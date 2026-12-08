@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hop Goblin Homestead</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:wght@500&family=Manrope:wght@400;500;600;700&display=swap');
 
     /*
       Canva's "Blueberry" font is not available as a standard web font.
@@ -471,6 +471,14 @@
     .brand-logo { width:min(280px,70vw); max-height:none; height:auto; margin:0 auto; }
     .tagline { font-family:'Manrope',Arial,Helvetica,sans-serif; font-size:clamp(1.05rem,2.5vw,1.45rem); font-style:normal; font-weight:600; letter-spacing:.025em; line-height:1.3; margin:clamp(-1.6rem,-3vw,-.85rem) auto .8rem; position:relative; }
     .market-info { margin-top:0; }
+
+    /* Compact introduction and understated social links. */
+    .tagline { font-family:'Lora',Georgia,serif; font-weight:500; font-style:normal; letter-spacing:.015em; font-size:clamp(1.1rem,2.7vw,1.5rem); }
+    main > .homestead-intro { padding:1.3rem 0 .25rem; background:transparent; border-top:0; text-align:center; }
+    .homestead-intro p { max-width:660px; margin:0 auto; color:var(--text); }
+    .homestead-intro .social-links { justify-content:center; align-items:center; gap:.4rem 1.25rem; margin:.7rem 0 0; }
+    .homestead-intro .social-links a { min-width:0; padding:.2rem .1rem; font-size:.9rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--green-dark); border:0; background:transparent; border-radius:0; text-decoration:underline; text-underline-offset:3px; }
+    .homestead-intro .social-links a:hover { color:var(--text); background:transparent; transform:none; }
 </style>
 </head>
 <body>
@@ -485,18 +493,9 @@
   </header>
 
   <main>
-    <section>
+    <section class="homestead-intro" aria-label="About and follow the homestead">
       <div class="container">
-        <h2>About the Homestead</h2>
-
-        <p>
-          The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.
-        </p>
-      </div>
-    </section>
-    <section aria-labelledby="follow-along-heading">
-      <div class="container">
-        <h2 id="follow-along-heading">Follow Along</h2>
+        <p>The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.</p>
         <div class="social-links">
           <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
