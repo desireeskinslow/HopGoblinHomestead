@@ -351,6 +351,22 @@
         line-height: 1.5;
       }
     }
+  
+    /* Keep the original typography, colors and card treatments. */
+    .category-nav { border-bottom: 1px solid var(--border); background: var(--card); }
+    .category-nav .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.75rem; padding: 0.9rem 0; }
+    .category-nav a { color: var(--green-dark); font-weight: 700; text-decoration: none; padding: 0.35rem 0; }
+    .category-nav a:hover, .category-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    .section-caption { font-size: 1.1rem; color: var(--green-dark); margin: -0.85rem 0 0.75rem; }
+    .subheading { font-size: 1.45rem; margin-top: 2rem; }
+    .subheading + .product-grid { margin-top: 1rem; }
+    .compact { min-height: 0; }
+    .section-note { color: var(--muted); margin-top: 1.25rem; }
+    .steps .step { min-height: 0; }
+    @media (max-width: 640px) {
+      .category-nav .container { gap: 0.35rem 1rem; }
+      .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -359,53 +375,36 @@
     <div class="container">
       <h1>Hop Goblin Homestead</h1>
       
-      <p class="tagline">Practical sustainability through refills, compost, cultivation, and curiosity.</p>
-<div class="market-info">
-  The Hagerstown Historic Farmers Market is closed for the season.
-  <span>Watch <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank" rel="noopener noreferrer">Facebook</a> for occasional pop-ups, or <a href="mailto:hopgoblinhomestead@gmail.com">reach out</a> for current availability.</span>
+      <p class="tagline">Living Oddities &amp; Curious Goods</p>
+<div class="market-info" id="market">
+  Next pop-up: Hub City Brewery · Saturday, December 12 · 11 AM–3 PM
+  <span>Follow <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank" rel="noopener noreferrer">Facebook</a> for more market dates.</span>
 </div>
     </div>
   </header>
 
   <main>
-    <section>
+    <nav class="category-nav" aria-label="Explore the homestead">
       <div class="container">
-        <h2>Refill Station</h2>
-
-        <p class="muted">
-          Fragrance and dye free household refills, flexible quantities, and less packaging waste.
-        </p>
-        
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <p>Bring a clean container you already have at home.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-number">2</div>
-            <p>Fill only what you need.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-number">3</div>
-            <p>Pay by the ounce.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-number">4</div>
-            <p>Use it, refill it, repeat.</p>
-          </div>
-        </div>
-
-        
+        <a href="#swap">Swap Station</a>
+        <a href="#garden">Plants &amp; Garden</a>
+        <a href="#harvest">Fresh Harvests</a>
+        <a href="#goods">Small-Batch Goods</a>
       </div>
-    </section>
+    </nav>
 
-    <section>
+    <section id="swap">
       <div class="container">
-        <h2>Current Refills</h2>
-
+        <h2>Swap Station</h2>
+        <p class="section-caption">Everyday essentials. Return your bottle and save.</p>
+        <p class="muted">Fragrance- and dye-free household essentials and reusable packaging.</p>
+        <div class="steps">
+          <div class="step"><div class="step-number">1</div><p>Pick up a bottled product at the Swap Station.</p></div>
+          <div class="step"><div class="step-number">2</div><p>Use it at home.</p></div>
+          <div class="step"><div class="step-number">3</div><p>Bring back your empty Hop Goblin bottle.</p></div>
+          <div class="step"><div class="step-number">4</div><p>Swap it for a fresh bottle and save.</p></div>
+        </div>
+        <h3 class="subheading">Household &amp; personal care</h3>
         <div class="product-grid">
 
           <div class="card">
@@ -453,55 +452,51 @@
             </div>
           </div>
 
+          <div class="card"><h3>Shaving Liquid</h3><p>Liquid shaving product for everyday personal care.</p></div>
+          <div class="card"><h3>Concentrated Vinegar</h3><p>15% acidity vinegar. Concentrated product; follow the label directions.</p></div>
         </div>
+        <p class="section-note">For concentrates, follow the dilution instructions on the individual product label.</p>
       </div>
     </section>
 
-    
-
-
-    <section>
+    <section id="garden">
       <div class="container">
-        <h2>Refill &gt; Replace</h2>
-
-        <div class="reasons-grid">
-          <div class="reason">Sustainable habits start with ordinary routines.</div>
-          <div class="reason">Bulk-style pricing without filling your house with giant containers.</div>
-          <div class="reason">Flexible quantities for practical needs.</div>
+        <h2>Plants &amp; Garden</h2>
+        <p class="section-caption">Windowsill temptations &amp; black gold from the worm bin.</p>
+        <div class="product-grid">
+          <div class="card compact"><h3>Living Plants</h3><p>Holiday cacti, prickly pear, aloe, and other rotating houseplants.</p></div>
+          <div class="card compact"><h3>Kokedama</h3><p>Spider plants tucked into moss-wrapped soil balls. Soak the ball to water, then allow it to drain.</p></div>
+          <div class="card compact"><h3>Black Gold</h3><p>Worm castings and bottled worm-bin liquid for your garden.</p></div>
+          <div class="card compact"><h3>Bulbs &amp; Grow Kits</h3><p>Seasonal bulbs, including daffodils, and occasional mushroom grow kits.</p></div>
+          <div class="card compact"><h3>Hydro Solution</h3><p>Concentrated solution for hydroponic growing. Add water as directed on the label.</p></div>
+          <div class="card compact"><h3>Neem Oil Concentrate</h3><p>Add water and shake well. One 4 mL concentrate makes 16 fl oz of diluted solution. Follow label instructions.</p></div>
         </div>
       </div>
     </section>
 
-
-    <section>
+    <section id="harvest">
       <div class="container">
-        <h2>Possible Pop-Up Offerings</h2>
-
-        <div class="reason" style="max-width:none;margin:0 auto;">
-          <p>
-            Pop-up offerings change with the season, what's growing well, and whatever project is successful.
-          </p>
-
-          <div style="margin-top:1.5rem; display:grid; gap:0.9rem;">
-            <div><strong>🌱 Black Gold</strong> - Nutrient-rich compost and worm castings for healthier soil and stronger plants.</div>
-
-            <div><strong>🍃 Hydro Herbs</strong> - Living herbs grown in water and LECA, ready for a sunny windowsill.</div>
-
-            <div><strong>🍭 Flower Lollipops</strong> - Small-batch edible flower candy treats made for curious humans.</div>
-
-            <div><strong>🌵 Prickly Pear Cactus</strong> - Living cactus pads for growing, propagating, or adventurous cooking.</div>
-
-            <div><strong>🍄 Mushroom Blocks</strong> - Ready-to-grow mushroom kits for fresh harvests at home.</div>
-
-            <div><strong>🌿 FREE Smells & Samples</strong> - Rotating samples based on what's currently being tested.</div>
-          </div>
+        <h2>Fresh Harvests</h2>
+        <p class="section-caption">Homegrown flavors &amp; edible surprises.</p>
+        <div class="product-grid">
+          <div class="card compact"><h3>Microgreens</h3><p>Young, freshly grown greens with varieties that rotate by harvest.</p></div>
+          <div class="card compact"><h3>Garlic Greens</h3><p>Living garlic greens with the bulb included.</p></div>
+          <div class="card compact"><h3>Hydro Herbs</h3><p>Living herbs grown in water and LECA for your windowsill.</p></div>
         </div>
-
       </div>
     </section>
 
-
-
+    <section id="goods">
+      <div class="container">
+        <h2>Small-Batch Goods</h2>
+        <p class="section-caption">The latest in practical homestead shenanigans.</p>
+        <div class="product-grid">
+          <div class="card compact"><h3>Seasonal Curiosities</h3><p>A rotating assortment of small-batch creations and experimental homestead finds.</p></div>
+          <div class="card compact"><h3>Edible Surprises</h3><p>Occasional treats, including flower lollipops, when available.</p></div>
+        </div>
+        <p class="section-note">Offerings rotate with the season, what's growing, and what's happening at the homestead. <a href="mailto:hopgoblinhomestead@gmail.com">Reach out for current availability.</a></p>
+      </div>
+    </section>
 
     <section>
       <div class="container">
