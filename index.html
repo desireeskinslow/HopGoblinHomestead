@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hop Goblin Homestead</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=Nunito:wght@700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap');
 
     /*
       Canva's "Blueberry" font is not available as a standard web font.
@@ -473,7 +473,7 @@
     .market-info { margin-top:0; }
 
     /* Compact introduction and understated social links. */
-    .tagline { font-family:'Nunito',Arial,sans-serif; font-weight:700; font-style:normal; letter-spacing:.025em; font-size:clamp(1.15rem,2.8vw,1.55rem); }
+    .tagline { font-family:'Bree Serif',Georgia,serif; font-weight:400; font-style:normal; letter-spacing:.035em; font-size:clamp(1.15rem,2.8vw,1.55rem); }
     main > .homestead-intro { padding:1.3rem 0 .25rem; background:transparent; border-top:0; text-align:center; }
     .homestead-intro p { max-width:660px; margin:0 auto; color:var(--text); }
     .homestead-intro .social-links { justify-content:center; align-items:center; gap:.4rem 1.25rem; margin:.7rem 0 0; }
@@ -501,12 +501,12 @@
   <main>
     <section class="homestead-intro" aria-label="About and follow the homestead">
       <div class="container">
-        <p>Composting, gardening, brewing, sustainability, and a little everyday magic.</p>
+        <p>The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.</p>
         <p class="follow-note">Follow along for updates and upcoming markets!</p>
         <div class="social-links">
           <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
-          <a href="mailto:hopgoblinhomestead@gmail.com">Email</a>
+          <a href="mailto:hopgoblinhomestead@gmail.com" id="email-contact" aria-haspopup="dialog">Email</a>
         </div>
       </div>
     </section>
@@ -634,6 +634,18 @@
 
 
 
+    <dialog class="safety-dialog" id="contact-dialog" aria-labelledby="contact-title">
+      <div class="safety-dialog-header">
+        <h2 id="contact-title">Email the Homestead</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close contact information">Close</button></form>
+      </div>
+      <div class="safety-content">
+        <p>hopgoblinhomestead@gmail.com</p>
+        <p><a href="mailto:hopgoblinhomestead@gmail.com">Open your email app</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hopgoblinhomestead%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a></p>
+        <button type="button" id="copy-contact">Copy email address</button>
+        <p id="copy-contact-status" role="status"></p>
+      </div>
+    </dialog>
   </main>
 
   <footer>
@@ -645,6 +657,22 @@
   
 
   <script>
+    const contactDialog = document.getElementById('contact-dialog');
+    document.getElementById('email-contact').addEventListener('click', event => {
+      if (typeof contactDialog.showModal === 'function') {
+        event.preventDefault();
+        if (!contactDialog.open) contactDialog.showModal();
+      }
+    });
+    document.getElementById('copy-contact').addEventListener('click', async () => {
+      const status = document.getElementById('copy-contact-status');
+      try {
+        await navigator.clipboard.writeText('hopgoblinhomestead@gmail.com');
+        status.textContent = 'Email address copied.';
+      } catch {
+        status.textContent = 'Please select and copy the email address above.';
+      }
+    });
     function showSafetyInfo(id) {
       const dialog = document.getElementById(id);
       if (!(dialog instanceof HTMLDialogElement)) return false;
