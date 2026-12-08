@@ -367,19 +367,34 @@
       .category-nav .container { gap: 0.35rem 1rem; }
       .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
     }
+  
+    /* Streamlined review header and compact product layout */
+    .hero { min-height: 0; padding: 2rem 0 1.8rem; background: var(--bg); }
+    .hero::after { content: none; }
+    .brand-heading { margin: 0 auto; line-height: 1; }
+    .brand-logo { display: block; width: min(300px, 70vw); max-height: 280px; object-fit: contain; margin: 0 auto; }
+    .tagline { font-family: 'DM Serif Display', serif; font-size: clamp(1.35rem, 3vw, 2rem); font-style: italic; color: var(--green-dark); letter-spacing: .035em; margin: .65rem auto 1rem; }
+    .market-info { margin-top: .3rem; font-size: .95rem; letter-spacing: 0; padding: .6rem 1rem; border-radius: 10px; }
+    section { padding: 2rem 0; }
+    .product-grid { gap: 1rem; margin-top: 1rem; }
+    .card { min-height: 0; padding: 1.1rem 1.2rem; }
+    .card h3 { font-size: 1.25rem; margin-bottom: .45rem; }
+    .card ul { margin: .5rem 0; }
+    .swap-process { max-width: 680px; color: var(--muted); margin: .5rem 0 1.2rem; }
+    .product-details { font-size: .88rem; margin-top: .8rem; }
+    .product-details summary { cursor: pointer; color: var(--green-dark); font-weight: 700; }
+    .product-details p { margin-top: .5rem; overflow-wrap: anywhere; }
+    .category-nav a:focus-visible, summary:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
   </style>
 </head>
 <body>
 
   <header class="hero">
     <div class="container">
-      <h1>Hop Goblin Homestead</h1>
+      <h1 class="brand-heading"><img src="logo.png" alt="Hop Goblin Homestead" class="brand-logo"></h1>
       
       <p class="tagline">Living Oddities &amp; Curious Goods</p>
-<div class="market-info" id="market">
-  Next pop-up: Hub City Brewery · Saturday, December 12 · 11 AM–3 PM
-  <span>Follow <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank" rel="noopener noreferrer">Facebook</a> for more market dates.</span>
-</div>
+<div class="market-info" id="market">Next pop-up: Hub City Brewery · Saturday, December 12 · 11 AM–3 PM</div>
     </div>
   </header>
 
@@ -397,14 +412,7 @@
       <div class="container">
         <h2>Swap Station</h2>
         <p class="section-caption">Everyday essentials. Return your bottle and save.</p>
-        <p class="muted">Fragrance- and dye-free household essentials and reusable packaging.</p>
-        <div class="steps">
-          <div class="step"><div class="step-number">1</div><p>Pick up a bottled product at the Swap Station.</p></div>
-          <div class="step"><div class="step-number">2</div><p>Use it at home.</p></div>
-          <div class="step"><div class="step-number">3</div><p>Bring back your empty Hop Goblin bottle.</p></div>
-          <div class="step"><div class="step-number">4</div><p>Swap it for a fresh bottle and save.</p></div>
-        </div>
-        <h3 class="subheading">Household &amp; personal care</h3>
+        <p class="swap-process">Choose a bottled product, use it, and bring the empty Hop Goblin bottle back to exchange for a fresh one at a savings.</p>
         <div class="product-grid">
 
           <div class="card">
@@ -452,10 +460,10 @@
             </div>
           </div>
 
-          <div class="card"><h3>Shaving Liquid</h3><p>Liquid shaving product for everyday personal care.</p></div>
-          <div class="card"><h3>Concentrated Vinegar</h3><p>15% acidity vinegar. Concentrated product; follow the label directions.</p></div>
+          <div class="card"><h3>Shaving Liquid</h3><p>Small-batch blend of unscented Castile soap, olive oil and honey.</p><details class="product-details"><summary>Ingredients &amp; safety info</summary><p>Ingredients: honey, olive oil and FLOWHYET unscented Castile soap. <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank" rel="noopener noreferrer">Castile soap ingredient disclosure</a>.</p><p>External use only. Avoid eyes. Finished-product SDS not available; the ingredient disclosure is not an SDS for this blend.</p></details></div>
+          <div class="card"><h3>Concentrated Vinegar</h3><p>15% acidity.</p><details class="product-details"><summary>Ingredients &amp; safety info</summary><p>Contains acetic acid and water. Can cause skin burns and serious eye injury. Wear protective gloves and eye protection; keep away from children. Do not mix with bleach. Not for consumption.</p><p><a href="https://corpack.net/wp-content/uploads/2023/10/Acetic-Acid-15-2018-Corpack.pdf" target="_blank" rel="noopener noreferrer">15% acetic acid reference SDS</a> (different supplier; not the SDS for this finished product).</p></details></div>
         </div>
-        <p class="section-note">For concentrates, follow the dilution instructions on the individual product label.</p>
+        
       </div>
     </section>
 
@@ -468,8 +476,8 @@
           <div class="card compact"><h3>Kokedama</h3><p>Spider plants tucked into moss-wrapped soil balls. Soak the ball to water, then allow it to drain.</p></div>
           <div class="card compact"><h3>Black Gold</h3><p>Worm castings and bottled worm-bin liquid for your garden.</p></div>
           <div class="card compact"><h3>Bulbs &amp; Grow Kits</h3><p>Seasonal bulbs, including daffodils, and occasional mushroom grow kits.</p></div>
-          <div class="card compact"><h3>Hydro Solution</h3><p>Concentrated solution for hydroponic growing. Add water as directed on the label.</p></div>
-          <div class="card compact"><h3>Neem Oil Concentrate</h3><p>Add water and shake well. One 4 mL concentrate makes 16 fl oz of diluted solution. Follow label instructions.</p></div>
+          <div class="card compact"><h3>Hydro Solution</h3><p>Concentrated hydroponic nutrients. Follow the bottle’s dilution directions.</p><details class="product-details"><summary>Ingredients &amp; safety info</summary><p>Keep away from children. Avoid contact with eyes and skin; do not ingest.</p><p><a href="https://www.htgsupply.com/wp-content/uploads/2024/10/FoxFarm-Grow-Big-Hydroponic-SDS.pdf" target="_blank" rel="noopener noreferrer">FoxFarm Grow Big Hydroponic source-product SDS</a> (reference only; exact finished formulation not verified).</p></details></div>
+          <div class="card compact"><h3>Neem Oil Concentrate</h3><p>4 mL makes 16 fl oz. Add water and shake well.</p><details class="product-details"><summary>Ingredients &amp; safety info</summary><p>Contains Plantovika neem oil. <a href="https://plantovika.com/" target="_blank" rel="noopener noreferrer">Source manufacturer information</a>.</p><p>Avoid eye contact and ingestion. Keep away from children. Supplier and finished-product SDS not verified.</p></details></div>
         </div>
       </div>
     </section>
@@ -492,7 +500,7 @@
         <p class="section-caption">The latest in practical homestead shenanigans.</p>
         <div class="product-grid">
           <div class="card compact"><h3>Seasonal Curiosities</h3><p>A rotating assortment of small-batch creations and experimental homestead finds.</p></div>
-          <div class="card compact"><h3>Edible Surprises</h3><p>Occasional treats, including flower lollipops, when available.</p></div>
+          <div class="card compact"><h3>Flower Lollipops</h3><p>Occasional small-batch treats made with edible flowers.</p></div>
         </div>
         <p class="section-note">Offerings rotate with the season, what's growing, and what's happening at the homestead. <a href="mailto:hopgoblinhomestead@gmail.com">Reach out for current availability.</a></p>
       </div>
@@ -506,9 +514,7 @@
           The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.
         </p>
 
-        <p style="margin-top:1rem;">
-          Follow along for updates, new additions, and shenanigans.
-        </p>
+        
 
         <div class="social-links">
           <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
@@ -555,7 +561,7 @@
       </p>
 
       <p>
-        <a href="https://chemmanagement.ehs.com/9/947674d3-d158-49c3-b902-52ef45099bc9/pdf/XNRH5D" target="_blank">Safety Data Sheet (SDS)</a>
+        <a href="https://pdf.lowes.com/productdocuments/c013f86b-f41f-445a-b902-2e4387ff75a0/75100743.pdf" target="_blank">Safety Data Sheet (SDS)</a>
       </p>
 
       
@@ -591,7 +597,7 @@
       </p>
 
       <p>
-        <a href="https://seventhgeneration.imagerelay.com/fl/c7c6894d0c6b4265a58c3bb75f57b5ef" target="_blank">Safety Data Sheet (SDS)</a>
+        <a href="https://www.webstaurantstore.com/documents/sds/seventh_generation_dish_liquid_free_clear_sds.pdf" target="_blank">Safety Data Sheet (SDS)</a>
       </p>
 
       
@@ -631,8 +637,9 @@
       </p>
 
       <p>
-        <a href="https://www.ewg.org/skindeep/products/8184922-FLOWHYET_PURE_CASTILE_SOAP/" target="_blank">Full Ingredient Disclosure</a>
-      </p>      
+        <a href="https://www.ewg.org/skindeep/products/8184922-x/" target="_blank">Full Ingredient Disclosure</a>
+      </p>
+      <p>Manufacturer SDS not publicly verified.</p>      
     </div>
   </div>
 
