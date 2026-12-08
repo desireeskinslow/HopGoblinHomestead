@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hop Goblin Homestead</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=Nunito:wght@700&display=swap');
 
     /*
       Canva's "Blueberry" font is not available as a standard web font.
@@ -442,7 +442,7 @@
     /* Warm homestead palette; retain a clean white field behind the original logo. */
     :root { --bg:#e9e0ce; --card:#f7efdd; --border:#c7bdab; --text:#30372d; --muted:#505a49; --green-dark:#3d543b; --shadow:rgba(55,49,32,.09); }
     body { background:linear-gradient(145deg,#e7dfcb 0%,#dce3d2 100%); }
-    .hero { background:#fff; border-top:6px solid #6f805e; border-bottom:1px solid #c7bdab; }
+    .hero { background:#fff; border-bottom:1px solid #c7bdab; }
     .brand-logo { mix-blend-mode:normal; }
     .offerings-grid .offering { background:var(--card); border-color:var(--border); }
     .offerings-grid #swap { background:#eee2cb; }
@@ -473,7 +473,7 @@
     .market-info { margin-top:0; }
 
     /* Compact introduction and understated social links. */
-    .tagline { font-family:'Fraunces',Georgia,serif; font-weight:600; font-style:normal; letter-spacing:.005em; font-size:clamp(1.15rem,2.8vw,1.55rem); }
+    .tagline { font-family:'Nunito',Arial,sans-serif; font-weight:700; font-style:normal; letter-spacing:.025em; font-size:clamp(1.15rem,2.8vw,1.55rem); }
     main > .homestead-intro { padding:1.3rem 0 .25rem; background:transparent; border-top:0; text-align:center; }
     .homestead-intro p { max-width:660px; margin:0 auto; color:var(--text); }
     .homestead-intro .social-links { justify-content:center; align-items:center; gap:.4rem 1.25rem; margin:.7rem 0 0; }
@@ -482,10 +482,9 @@
 
     .homestead-intro .follow-note { margin:.8rem auto 0; font-weight:700; color:var(--green-dark); }
     .homestead-intro .social-links { gap:.5rem .65rem; margin:.65rem 0 0; }
-    .homestead-intro .social-links a:not([href^="mailto:"]) { padding:.4rem .9rem; background:var(--green-dark); color:#fff; border-radius:8px; text-decoration:none; }
-    .homestead-intro .social-links a:not([href^="mailto:"]):hover { background:var(--text); color:#fff; }
+    .homestead-intro .social-links a { min-width:100px; padding:.4rem .9rem; background:var(--green-dark); color:#fff; border-radius:8px; text-decoration:none; }
+    .homestead-intro .social-links a:hover { background:var(--text); color:#fff; }
     .homestead-intro .social-links a:focus-visible { outline:2px solid var(--green-dark); outline-offset:3px; }
-    .homestead-intro .social-links a[href^="mailto:"] { margin-left:.3rem; }
 </style>
 </head>
 <body>
@@ -502,8 +501,8 @@
   <main>
     <section class="homestead-intro" aria-label="About and follow the homestead">
       <div class="container">
-        <p>The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.</p>
-        <p class="follow-note">Offerings change with the seasons. Follow along to see what’s new and where to find us next!</p>
+        <p>Composting, gardening, brewing, sustainability, and a little everyday magic.</p>
+        <p class="follow-note">Follow along for updates and upcoming markets!</p>
         <div class="social-links">
           <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
