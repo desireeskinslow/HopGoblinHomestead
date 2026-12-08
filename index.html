@@ -1,513 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hop Goblin Homestead</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap');
-
-    /*
-      Canva's "Blueberry" font is not available as a standard web font.
-      To use the real font:
-      1. Export/download the font from Canva if licensed
-      2. Add the font files to your project
-      3. Replace the font-family below with your hosted Blueberry font
-    */
-    :root {
-      --bg: #efe7d6;
-      --gold: #b98b47;
-      --moss: #7b8f6a;
-      --card: #fffdf9;
-      --green: #5e7153;
-      --green-dark: #475640;
-      --text: #2f312c;
-      --muted: #6e7168;
-      --border: #d9d2c3;
-      --shadow: rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Manrope', Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(185,139,71,0.06), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(94,113,83,0.08), transparent 30%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--green-dark);
-    }
-
-    .container {
-      width: min(1000px, 92%);
-      margin: 0 auto;
-    }
-
-    section {
-      padding: 2.5rem 0;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Blueberry', 'DM Serif Display', serif;
-      line-height: 1.1;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 5vw, 4.4rem);
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 1.5rem;
-    }
-
-    p {
-      margin-bottom: 0;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 52vh;
-      display: flex;
-      align-items: center;
-      padding: 4rem 0 3rem;
-      background:
-        linear-gradient(rgba(245,241,232,0.75), rgba(245,241,232,0.9)),
-        url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1600&auto=format&fit=crop') center/cover;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    
-
-    .hero::after {
-      content: '✦ ↟ ✦';
-      position: absolute;
-      bottom: 10px;
-      right: 8%;
-      font-size: 4rem;
-      color: rgba(94,113,83,0.12);
-      transform: rotate(-12deg);
-      pointer-events: none;
-    }
-
-    
-
-    .tagline {
-      font-size: 1.2rem;
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 auto 1rem;
-    }
-
-    .market-info {
-      text-align: center;
-      line-height: 1.4;
-      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-      letter-spacing: 0.06em;
-      padding: 0.9rem 1.4rem;
-      margin-top: 1.25rem;
-      border: 1px solid rgba(255,255,255,0.25);
-      backdrop-filter: blur(4px);
-      display: inline-block;
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: white;
-      padding: 0.8rem 1.2rem;
-      border-radius: 14px;
-      font-weight: 700;
-      text-transform: none;
-      position: relative;
-      z-index: 1;
-      box-shadow: 0 4px 12px var(--shadow);
-    }
-
-    .market-info span {
-      display: block;
-      margin-top: 0.65rem;
-      opacity: 0.9;
-      letter-spacing: 0.02em;
-    }
-
-    .market-info a {
-      color: white;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.9rem;
-      margin-top: 2rem;
-    }
-
-    .step,
-    .card,
-    .reason {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem;
-      box-shadow: 0 10px 24px var(--shadow);
-      position: relative;
-    }
-
-    
-
-    .step-number {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: var(--green);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      font-weight: bold;
-    }
-
-    .product-grid,
-    .reasons-grid {
-      align-items: stretch;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .step {
-      min-height: 160px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      text-align: left;
-      gap: 0.75rem;
-    }
-
-    .card {
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card h3 {
-      margin-bottom: 0.75rem;
-    }
-
-    .card ul {
-      padding-left: 1.1rem;
-      margin: 0.75rem 0;
-    }
-
-    .card li {
-      margin-bottom: 0.35rem;
-    }
-
-    section:nth-of-type(even) {
-      background: rgba(255,255,255,0.28);
-    }
-
-    .card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(185,139,71,0.22), transparent 40%, rgba(94,113,83,0.18));
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    
-
-    button {
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      background: var(--green);
-      color: white;
-      border: none;
-      padding: 0.85rem 1.2rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 0.95rem;
-    }
-
-    
-
-    button:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 150px;
-      padding: 1rem 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--text);
-      background: rgba(255,255,255,0.55);
-      border: 2px solid var(--text);
-      border-radius: 14px;
-    }
-
-    .social-links a:hover {
-      background: var(--text);
-      color: var(--bg);
-      transform: translateY(-2px);
-    }
-
-    footer {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal-content {
-      background: var(--card);
-      width: min(700px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 2rem;
-      position: relative;
-    }
-
-    .close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      border: none;
-      background: none;
-      color: var(--muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .modal-content h3 {
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .modal-content ul {
-      padding-left: 1.2rem;
-      margin-bottom: 1rem;
-    }
-
-    @media (max-width: 640px) {
-      section {
-        padding: 2rem 0;
-      }
-
-      .market-info {
-        border-radius: 18px;
-        line-height: 1.5;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="hero">
-    <div class="container">
-      <h1><img src="logo.png" alt="Hop Goblin Homestead" style="display:block;width:min(230px,58vw);height:auto;margin:0 auto;"></h1>
-      
-      <p class="tagline">Living Oddities &amp; Curious Goods</p>
-<div class="market-info">
-  <div id="nextPopup">Pop-up: Hub City Brewery · Saturday, 12/12 · 11–3</div>
-  <span>The Hagerstown Historic Farmers Market is closed for the season. Watch <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank" rel="noopener noreferrer">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank" rel="noopener noreferrer">Facebook</a> for occasional pop-ups, or <a href="mailto:hopgoblinhomestead@gmail.com">reach out</a> for current availability.</span>
-</div>
-    </div>
-  </header>
-
-  <main>
-    <section>
-      <div class="container">
-        <h2>Swap Station</h2>
-
-        <p class="muted">
-          Everyday essentials. Return your bottle and save.
-        </p>
-        
-        <p>Bring back your empty Hop Goblin bottle. Swap it for a fresh, prefilled one and save.</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <h2>Swap Station Products</h2>
-
-        <div class="product-grid">
-
-          <div class="card">
-            <h3>Laundry Detergent</h3>
-            <p>Fragrance-free liquid laundry detergent for everyday washing.</p>
-
-            <ul>
-              <li>HE compatible</li>
-              <li>Fragrance-free & dye-free</li>
-              <li>Approx. 1 oz per load</li>
-            </ul>
-
-            <div style="margin-top:auto; padding-top:0.75rem;">
-            <button onclick="openModal('laundryModal')">Ingredients & Safety Info</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Dish Soap</h3>
-            <p>Fragrance-free liquid dish soap for everyday hand washing.</p>
-
-            <ul>
-              <li>Designed for hand washing dishes</li>
-              <li>Free & clear formula</li>
-              <li>Cuts grease without heavy scents</li>
-            </ul>
-
-            <div style="margin-top:auto; padding-top:0.75rem;">
-            <button onclick="openModal('dishModal')">Ingredients & Safety Info</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Castile Soap</h3>
-            <p>Multi-purpose concentrated soap for household and personal care use.</p>
-
-            <ul>
-              <li>Unscented</li>
-              <li>Concentrated formula</li>
-              <li>Multi-purpose household & body use</li>
-            </ul>
-
-            <div style="margin-top:auto; padding-top:0.75rem;">
-            <button onclick="openModal('castileModal')">Ingredients & Safety Info</button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    
-
-
-<section>
-      <div class="container">
-        <h2>Pop-Up Offerings</h2>
-
-        <div class="reason" style="max-width:none;margin:0 auto;">
-          <p>
-            Offerings vary with the season and current harvest.
-          </p>
-
-          <div style="margin-top:1.5rem; display:grid; gap:0.9rem;">
-            <h3>Plants &amp; Garden</h3>
-            <p class="muted">Windowsill temptations &amp; black gold from the worm bin.</p>
-            <div><strong>🌱 Black Gold</strong> - Worm castings and bottled worm-bin liquid.</div>
-            <div><strong>🪴 Living Oddities</strong> - Spider plant kokedama, holiday cacti, other cacti and aloe.</div>
-            <h3>Fresh Harvests</h3>
-            <p class="muted">Homegrown flavors &amp; edible surprises.</p>
-            <div><strong>🌿 Microgreens</strong> - Small-batch harvests.</div>
-            <div><strong>🧄 Garlic Greens</strong> - Living garlic greens with the bulb included.</div>
-            <h3>Small-Batch Goods</h3>
-            <p class="muted">The latest in practical homestead shenanigans.</p>
-            <div><strong>Shaving Liquid</strong> - With honey. <a href="#shavingModal" onclick="openModal('shavingModal'); return false;">Ingredients &amp; Safety Info</a></div>
-            <div><strong>Neem Oil Concentrate</strong> - Add water; makes 16 fl oz. <a href="#neemModal" onclick="openModal('neemModal'); return false;">Ingredients &amp; Safety Info</a></div>
-            <h3>Seasonal Projects</h3>
-            <div>Hydro herbs, hydro solution, concentrated vinegar, flower lollipops, prickly pear, mushroom blocks and rotating samples.</div>
-            <div><a href="#vinegarModal" onclick="openModal('vinegarModal'); return false;">Concentrated Vinegar Safety Info</a> · <a href="#hydroModal" onclick="openModal('hydroModal'); return false;">Hydro Solution Safety Info</a></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-
-
-    <section>
-      <div class="container">
-        <h2>About the Homestead</h2>
-
-        <p>
-          The Hop Goblin Homestead is focused on composting, gardening, brewing, sustainability, and finding practical ways to make everyday life a little more magical.
-        </p>
-
-        <p style="margin-top:1rem;">
-          Follow along for updates, new additions, and shenanigans.
-        </p>
-
-        <div class="social-links">
-          <a href="https://www.instagram.com/hopgoblinhomestead" target="_blank">Instagram</a>
-          <a href="https://www.facebook.com/profile.php?id=61581908744312" target="_blank">Facebook</a>
-          <a href="mailto:hopgoblinhomestead@gmail.com">Email</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>Hop Goblin Homestead · Hagerstown, Maryland</p>
-    </div>
-  </footer>
-
-  <!-- Laundry Modal -->
-  <div class="modal" id="laundryModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('laundryModal')">×</button>
-
-      <h2>Product Information</h2>
-
-      <p>Sensitive-skin friendly liquid laundry detergent designed for everyday washing.</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore plants, fresh harvests, small-batch goods and the Swap Station at Hop Goblin Homestead in Hagerstown, Maryland."><title>Hop Goblin Homestead</title><style>:root {color-scheme:light;--paper:#faf8f1;--ink:#223b32;--leaf:#456450;--line:#cecfc0;--rust:#904a30;--serif:Georgia,"Times New Roman",serif}
+* {box-sizing:border-box} body {margin:0;color:var(--ink);background:var(--paper);font:1rem/1.6 system-ui,-apple-system,sans-serif} body:has(dialog[open]){overflow:hidden} h1,h2,h3,p,ul{margin:0} a,button{color:inherit} button{font:inherit;cursor:pointer} a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c17630;outline-offset:4px} .wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto} .mast{border-bottom:1px solid var(--line)} .mast .wrap,nav,.foot-links{display:flex;align-items:center;gap:1.6rem} .mast .wrap{min-height:70px;justify-content:space-between} .brand{font: bold 1.2rem var(--serif);letter-spacing:-.03em;text-decoration:none} nav a,.foot-links a{font-size:.88rem;text-underline-offset:5px} nav a{text-decoration:none} nav a:hover,.brand:hover{text-decoration:underline}
+.hero{background:#eeeede;border-bottom:1px solid var(--line);overflow:hidden} .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:2rem;padding-block:clamp(2.75rem,5.2vw,5rem)} .location{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--leaf);display:flex;align-items:center;gap:.7rem}.location:before{content:"";width:2.1rem;height:2px;background:#9d8557} h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05} h1{font-size:clamp(3.4rem,6.25vw,6.1rem);letter-spacing:-.065em;margin:.85rem 0 1.4rem} h1 span{display:block} h1 em{font-weight:400;color:var(--leaf)} .cta{background:var(--ink);color:white;border-radius:4px;text-decoration:none;display:inline-flex;gap:1.4rem;align-items:center;padding:.65rem 1.1rem;font-size:.9rem;font-weight:600}.cta:hover{background:#365745}.portrait{width:min(100%,325px);aspect-ratio:1;margin:auto;display:grid;place-items:center;background:#f7efd9;border:1px solid #c9bd93;border-radius:50%;outline:1px solid #d1c8ac;outline-offset:8px}.portrait img{display:block;width:77%;mix-blend-mode:multiply}
+.event{background:var(--ink);color:#fffaf0}.event .wrap{display:flex;align-items:baseline;gap:2rem;padding-block:.85rem}.event b{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#e3d299}.event strong{font:500 1.35rem var(--serif)}.event time{margin-left:auto;font-size:.91rem} [hidden]{display:none!important}
+.catalog{padding-block:clamp(2.75rem,5vw,5rem)}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.8rem} h2{font-size:clamp(2.2rem,4vw,3.55rem);letter-spacing:-.045em}.section-head p,.caption,.item p,.season p{color:#4a5850}.section-head p{font-size:.92rem}.categories{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem}.category{border-top:2px solid var(--leaf);padding-top:1.2rem}.category h3{font-size:clamp(1.65rem,2.8vw,2.25rem);letter-spacing:-.045em}.caption{font:italic 1.05rem/1.45 var(--serif);margin:.4rem 0 1rem}.item{border-top:1px solid var(--line);padding:.7rem 0}.item b{font-size:.98rem}.item p,.season p{font-size:.92rem}.text-link{border:0;background:transparent;padding:.2rem 0;color:var(--rust);font-size:.84rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}.season{margin-top:2.25rem;border-block:1px solid var(--line);padding:1rem 0}.season summary{cursor:pointer;font-weight:600}.season p{margin-top:.5rem}.season button+button{margin-left:1.25rem}
+footer{background:#263e34;color:#fcfaee;padding-block:2.4rem}.foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem}footer h2{font-size:1.7rem;margin-bottom:.65rem}footer p{max-width:52ch;font-size:.91rem;color:#e3e8d9}.foot-links{margin-top:.65rem}.foot-links a{color:white}dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(560px,92vw);max-height:85vh;padding:1.75rem}dialog::backdrop{background:#152b23a8}dialog form{text-align:right}dialog form button{background:none;border:0;text-decoration:underline}dialog h2{font-size:2rem;margin:.5rem 0 1rem}dialog h3{font-size:1.25rem;margin:1.2rem 0 .4rem}dialog p+p{margin-top:.7rem}dialog ul{padding-left:1.3rem}dialog a{text-underline-offset:3px}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.mast .wrap{min-height:56px}.brand{font-size:1.02rem}nav{gap:.8rem}nav a{font-size:.8rem}.hero-grid{grid-template-columns:1fr minmax(90px,29%);gap:.5rem;padding-block:2.25rem}.portrait{outline-offset:3px}.portrait img{width:83%}h1{font-size:clamp(2.1rem,7.5vw,3.4rem);margin:.6rem 0 1rem}.location{font-size:.65rem;letter-spacing:.07em}.location:before{width:1rem}.event .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 .85rem;align-items:center}.event b{grid-row:span 2}.event time{margin:0;font-size:.83rem}.event strong{font-size:1.15rem}.section-head{display:block}.section-head p{margin-top:.5rem}.categories,.foot-grid{grid-template-columns:1fr;gap:1.7rem}.catalog{padding-block:2rem}.season button+button{margin-left:.7rem}}</style></head>
+<body><header class="mast"><div class="wrap"><a class="brand" href="#top">Hop Goblin Homestead</a><nav aria-label="Main navigation"><a href="#offerings">Offerings</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top"><section class="hero"><div class="wrap hero-grid"><div><p class="location">Hagerstown, Maryland</p><h1>Living Oddities <span><em>&amp; Curious Goods</em></span></h1><a class="cta" href="#offerings">Explore the offerings <span aria-hidden="true">↓</span></a></div><div class="portrait"><img src="logo.png" alt="Hop Goblin Homestead" width="2000" height="2000" style="height:auto"></div></div></section>
+<aside id="nextPopup" class="event" aria-label="Upcoming market"><div class="wrap"><b>Next pop-up</b><strong>Hub City Brewery</strong><time datetime="2026-12-12T11:00:00-05:00">Saturday, Dec 12 · 11 AM–3 PM</time></div></aside>
+<section id="offerings" class="catalog wrap"><div class="section-head"><h2>At the homestead</h2><p>Market offerings vary with the season and harvest.</p></div><div class="categories">
+<section class="category"><h3>Plants &amp; Garden</h3><p class="caption">Windowsill temptations &amp; black gold from the worm bin.</p><div class="item"><b>Living oddities</b><p>Spider plant kokedama, holiday cacti and aloe.</p></div>
+<div class="item"><b>From the worm bin</b><p>Worm castings and bottled worm-bin liquid.</p></div></section>
+<section class="category"><h3>Fresh Harvests</h3><p class="caption">Homegrown flavors &amp; edible surprises.</p><div class="item"><b>Microgreens</b><p>Grown in small batches.</p></div>
+<div class="item"><b>Garlic greens</b><p>Living greens with the bulb included.</p></div></section>
+<section class="category"><h3>Swap Station</h3><p class="caption">Everyday essentials. Return your bottle and save.</p><p>Bring back your empty Hop Goblin bottle and swap it for a fresh, prefilled one.</p>
+<div class="item"><b>Laundry detergent</b><p>Fragrance-free, dye-free and HE compatible. Approximately 1 oz per load.</p><button class="text-link" data-info="laundryModal">Ingredients &amp; safety</button></div>
+<div class="item"><b>Dish soap</b><p>Fragrance-free liquid soap for washing dishes by hand.</p><button class="text-link" data-info="dishModal">Ingredients &amp; safety</button></div>
+<div class="item"><b>Castile soap</b><p>Unscented concentrate for household and personal care.</p><button class="text-link" data-info="castileModal">Ingredients &amp; safety</button></div></section>
+<section class="category"><h3>Small-Batch Goods</h3><p class="caption">The latest in practical homestead shenanigans.</p><div class="item"><b>Shaving liquid</b><p>Made with honey.</p><button class="text-link" data-info="shavingModal">Ingredients &amp; safety</button></div>
+<div class="item"><b>Neem oil concentrate</b><p>Add water and shake well. Makes 16 fl oz.</p><button class="text-link" data-info="neemModal">Use &amp; safety</button></div></section>
+</div><details class="season"><summary>Seasonal projects</summary><p>Hydro herbs, hydro solution, concentrated vinegar, flower lollipops, prickly pear, mushroom blocks and rotating samples.</p><button class="text-link" data-info="vinegarModal">Concentrated vinegar safety</button><button class="text-link" data-info="hydroModal">Hydro solution safety</button></details></section></main>
+<footer id="contact"><div class="wrap foot-grid"><div><h2>About the homestead</h2><p>Composting, gardening, brewing and finding practical ways to make everyday life a little more magical in Hagerstown, Maryland.</p></div><div><h2>Find us</h2><p>The Hagerstown Historic Farmers Market is closed for the season. Follow along for pop-up dates or get in touch about availability.</p><div class="foot-links"><a href="https://www.instagram.com/hopgoblinhomestead">Instagram</a><a href="https://www.facebook.com/profile.php?id=61581908744312">Facebook</a><a href="mailto:hopgoblinhomestead@gmail.com">Email</a></div></div></div></footer>
+<dialog id="laundryModal" aria-labelledby="laundryTitle"><form method="dialog"><button aria-label="Close Laundry Detergent information">Close ×</button></form><h2 id="laundryTitle">Laundry Detergent</h2><p>Sensitive-skin friendly liquid laundry detergent designed for everyday washing.</p>
 
       <h3>Recommended Use</h3>
       <p>Approximately 1 oz per laundry load.</p>
@@ -530,20 +45,8 @@
 
       <p>
         <a href="https://pdf.lowes.com/productdocuments/c013f86b-f41f-445a-b902-2e4387ff75a0/75100743.pdf" target="_blank">Safety Data Sheet (SDS)</a>
-      </p>
-
-      
-    </div>
-  </div>
-
-  <!-- Dish Modal -->
-  <div class="modal" id="dishModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('dishModal')">×</button>
-
-      <h2>Product Information</h2>
-
-      <p>
+      </p></dialog>
+<dialog id="dishModal" aria-labelledby="dishTitle"><form method="dialog"><button aria-label="Close Dish Soap information">Close ×</button></form><h2 id="dishTitle">Dish Soap</h2><p>
         Free & clear liquid dish soap formulated for everyday dishwashing without added dyes or fragrances.
       </p>
 
@@ -566,20 +69,8 @@
 
       <p>
         <a href="https://seventhgeneration.imagerelay.com/fl/c7c6894d0c6b4265a58c3bb75f57b5ef" target="_blank">Safety Data Sheet (SDS)</a>
-      </p>
-
-      
-    </div>
-  </div>
-
-  <!-- Castile Modal -->
-  <div class="modal" id="castileModal">
-    <div class="modal-content">
-      <button class="close" onclick="closeModal('castileModal')">×</button>
-
-      <h2>Product Information</h2>
-
-      <p>
+      </p></dialog>
+<dialog id="castileModal" aria-labelledby="castileTitle"><form method="dialog"><button aria-label="Close Castile Soap information">Close ×</button></form><h2 id="castileTitle">Castile Soap</h2><p>
         Unscented concentrated castile soap suitable for general household and personal care applications.
       </p>
 
@@ -606,73 +97,35 @@
 
       <p>
         <a href="https://www.ewg.org/skindeep/products/8184922-FLOWHYET_PURE_CASTILE_SOAP/" target="_blank">Full Ingredient Disclosure</a>
-      </p>      
-    </div>
-  </div>
-
-  <div class="modal" id="shavingModal">
-    <div class="modal-content">
-      <button class="close" aria-label="Close" onclick="closeModal('shavingModal')">×</button>
-      <h2>Product Information</h2>
-      <h3>Shaving Liquid with Honey</h3>
+      </p></dialog>
+<dialog id="shavingModal" aria-labelledby="shavingTitle"><form method="dialog"><button aria-label="Close Shaving Liquid with Honey information">Close ×</button></form><h2 id="shavingTitle">Shaving Liquid with Honey</h2>
       <h3>Ingredients</h3>
       <p>Honey, olive oil, water, coconut oil, jojoba seed oil, sunflower seed oil, tea seed oil, sodium citrate, potassium hydroxide, tocopherol.</p>
       <h3>Use &amp; Safety</h3>
       <p>Gently invert before use. External use only. Avoid contact with eyes.</p>
-      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for product information.</a></p>
-    </div>
-  </div>
-  <div class="modal" id="neemModal">
-    <div class="modal-content">
-      <button class="close" aria-label="Close" onclick="closeModal('neemModal')">×</button>
-      <h2>Product Information</h2>
-      <h3>Neem Oil Concentrate</h3>
+      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for product information.</a></p></dialog>
+<dialog id="neemModal" aria-labelledby="neemTitle"><form method="dialog"><button aria-label="Close Neem Oil Concentrate information">Close ×</button></form><h2 id="neemTitle">Neem Oil Concentrate</h2>
       <p>Not ready to use. Add water and shake well as directed on the label. Makes 16 fl oz.</p>
       <h3>Safety</h3>
       <p>Follow the product label. Avoid eye contact and ingestion. Keep out of reach of children.</p>
-      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for safety information.</a></p>
-    </div>
-  </div>
-  <div class="modal" id="vinegarModal">
-    <div class="modal-content">
-      <button class="close" aria-label="Close" onclick="closeModal('vinegarModal')">×</button>
-      <h2>Product Information</h2>
-      <h3>Concentrated Vinegar</h3>
+      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for safety information.</a></p></dialog>
+<dialog id="vinegarModal" aria-labelledby="vinegarTitle"><form method="dialog"><button aria-label="Close Concentrated Vinegar information">Close ×</button></form><h2 id="vinegarTitle">Concentrated Vinegar</h2>
       <p>15% acidity. Contains acetic acid.</p>
       <h3>Safety</h3>
       <p>Avoid skin and eye contact. Wear appropriate protective gloves and eye protection. Never mix with bleach. Keep out of reach of children. Follow the product label.</p>
-      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for safety information.</a></p>
-    </div>
-  </div>
-  <div class="modal" id="hydroModal">
-    <div class="modal-content">
-      <button class="close" aria-label="Close" onclick="closeModal('hydroModal')">×</button>
-      <h2>Product Information</h2>
-      <h3>Hydro Solution</h3>
+      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for safety information.</a></p></dialog>
+<dialog id="hydroModal" aria-labelledby="hydroTitle"><form method="dialog"><button aria-label="Close Hydro Solution information">Close ×</button></form><h2 id="hydroTitle">Hydro Solution</h2>
       <p>Follow the product label for dilution and handling. Keep out of reach of children.</p>
-      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for formulation-specific safety information.</a></p>
-    </div>
-  </div>
-  <script>
-    if (Date.now() >= Date.parse('2026-12-12T15:00:00-05:00')) {
-      document.getElementById('nextPopup').hidden = true;
-    }
-    function openModal(id) {
-      document.getElementById(id).style.display = 'flex';
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
-    window.onclick = function(event) {
-      document.querySelectorAll('.modal').forEach(modal => {
-        if (event.target === modal) {
-          modal.style.display = 'none';
-        }
-      });
-    }
-  </script>
-
-</body>
-</html>
+      <p><a href="mailto:hopgoblinhomestead@gmail.com">Contact us for formulation-specific safety information.</a></p></dialog>
+<script>
+const market = document.getElementById('nextPopup');
+function updateMarket() {
+  market.hidden = Date.now() >= Date.parse('2026-12-12T15:00:00-05:00');
+}
+updateMarket();
+window.addEventListener('pageshow', updateMarket);
+document.addEventListener('visibilitychange', updateMarket);
+for (const button of document.querySelectorAll('[data-info]')) {
+  button.addEventListener('click', () => document.getElementById(button.dataset.info).showModal());
+}
+</script></body></html>
